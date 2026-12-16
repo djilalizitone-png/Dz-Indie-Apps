@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dz-Indie-Apps | نسخة 2027</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162038;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+
+    @keyframes rgbShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes rgbGlow {
+      0% { box-shadow: 0 0 16px rgba(255, 0, 128, 0.35), 0 0 28px rgba(0, 212, 255, 0.25); }
+      33% { box-shadow: 0 0 18px rgba(0, 255, 136, 0.35), 0 0 28px rgba(255, 200, 0, 0.25); }
+      66% { box-shadow: 0 0 18px rgba(120, 90, 255, 0.38), 0 0 28px rgba(255, 50, 120, 0.25); }
+      100% { box-shadow: 0 0 16px rgba(255, 0, 128, 0.35), 0 0 28px rgba(0, 212, 255, 0.25); }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .rgb-border {
+      position: relative;
+      background: var(--surface);
+      border-radius: 18px;
+      animation: rgbGlow 6s linear infinite;
+    }
+
+    .rgb-border::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 20px;
+      background: linear-gradient(120deg, #ff007f, #ffae00, #00ff88, #00d4ff, #9d4edd, #ff007f);
+      background-size: 300% 300%;
+      animation: rgbShift 5s ease infinite;
+      z-index: -1;
+    }
+
+    .rgb-text {
+      background: linear-gradient(90deg, #ff4da6, #ffd166, #06d6a0, #4cc9f0, #c77dff, #ff4da6);
+      background-size: 250% 250%;
+      animation: rgbShift 5s ease infinite;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* لوحة الترحيب */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.88);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .welcome-overlay.hidden {
+      display: none;
+    }
+
+    .welcome-card {
+      max-width: 460px;
+      width: 100%;
+      padding: 26px 22px;
+      text-align: center;
+    }
+
+    .welcome-card h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+    }
+
+    .welcome-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .rgb-btn {
+      font-family: inherit;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #070b14;
+      background: linear-gradient(120deg, #ff4da6, #ffd166, #06d6a0, #4cc9f0);
+      background-size: 250% 250%;
+      animation: rgbShift 4s ease infinite;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .rgb-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .secondary-btn {
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--text);
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+
+    header {
+      padding: 22px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .version-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .empty-store {
+      grid-column: 1 / -1;
+      padding: 34px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-store h3 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 19px;
+    }
+
+    .empty-store p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .app-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .app-card.active {
+      outline: 2px solid #00d4ff;
+    }
+
+    .app-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .app-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .app-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .reviews-box {
+      padding: 22px;
+    }
+
+    .reviews-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .reviews-header h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .avg-rating {
+      font-size: 17px;
+      font-weight: bold;
+      color: #ffd166;
+    }
+
+    .review-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    select, textarea {
+      width: 100%;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .status-msg {
+      font-size: 13px;
+      min-height: 20px;
+      color: #06d6a0;
+    }
+
+    .review-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stars {
+      color: #ffd166;
+      font-weight: bold;
+    }
+
+    .comment-text {
+      margin: 0;
+      color: var(--text);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- لوحة الترحيب -->
+  <div class="welcome-overlay" id="welcomeModal">
+    <div class="rgb-border welcome-card">
+      <h2 class="rgb-text">مرحباً بك في المتجر</h2>
+      <p>إصدار 2027 — تطبيقات وألعاب من تطوير Djilali.</p>
+      <button type="button" class="rgb-btn" id="enterStoreBtn">دخول إلى المتجر</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="rgb-border">
+      <div>
+        <h1 class="rgb-text">Dz-Indie-Apps</h1>
+        <p>تطبيقات من صنع Djilali — مساحة مخصصة لإضافة أعمالك الجديدة</p>
+      </div>
+      <div class="version-pill rgb-text">نسخة 2027 • RGB</div>
+    </header>
+
+    <section class="apps-grid" id="appsGrid"></section>
+
+    <section class="rgb-border reviews-box" id="reviewsWidget" data-app-id="1">
+      <div class="reviews-header">
+        <h2 id="selectedAppTitle">آراء وتقييمات التطبيقات</h2>
+        <div class="avg-rating" id="avgRating">★ 0.0 (0)</div>
+      </div>
+
+      <form class="review-form" id="reviewForm">
+        <label for="starsInput">اختر التقييم بالنجوم:</label>
+        <select id="starsInput" required>
+          <option value="5">★★★★★ (5 نجوم)</option>
+          <option value="4">★★★★☆ (4 نجوم)</option>
+          <option value="3">★★★☆☆ (3 نجوم)</option>
+          <option value="2">★★☆☆☆ (2 نجمة)</option>
+          <option value="1">★☆☆☆☆ (1 نجمة)</option>
+        </select>
+
+        <label for="commentInput">اكتب تعليقك:</label>
+        <textarea id="commentInput" maxlength="300" placeholder="اكتب رأيك أو ملاحظتك..." required></textarea>
+
+        <button type="submit" class="rgb-btn" id="submitBtn">إرسال التقييم</button>
+        <div class="status-msg" id="statusMsg"></div>
+      </form>
+
+      <div id="reviewsList">جاري تحميل التقييمات...</div>
+    </section>
+  </div>
+
+  <script>
+    const REVIEWS_API_URL = "https://script.google.com/macros/s/AKfycbwPmJFUVLeKjvjLVJMSwUS8sXUTtlpOs69NheVlYuH5ANEsQQGk20w2zCuLkKrmJnC1/exec";
+
+    // المتجر فارغ حالياً؛ أضف تطبيقاتك هنا عندما تصنعها:
+    // مثال:
+    // {
+    //   id: 1,
+    //   name: "اسم التطبيق أو اللعبة",
+    //   desc: "وصف مختصر للتطبيق.",
+    //   apkUrl: "اسم-الملف.apk"
+    // }
+    const APPS = [];
+
+    const DEFAULT_APP_ID = 1;
+    let currentAppId = APPS.length ? APPS[0].id : DEFAULT_APP_ID;
+    let cachedAllReviews = {};
+
+    const welcomeModalEl = document.getElementById("welcomeModal");
+    const enterStoreBtnEl = document.getElementById("enterStoreBtn");
+    const appsGridEl = document.getElementById("appsGrid");
+    const widgetEl = document.getElementById("reviewsWidget");
+    const selectedAppTitleEl = document.getElementById("selectedAppTitle");
+    const avgRatingEl = document.getElementById("avgRating");
+    const reviewsListEl = document.getElementById("reviewsList");
+    const reviewFormEl = document.getElementById("reviewForm");
+    const starsInputEl = document.getElementById("starsInput");
+    const commentInputEl = document.getElementById("commentInput");
+    const submitBtnEl = document.getElementById("submitBtn");
+    const statusMsgEl = document.getElementById("statusMsg");
+
+    enterStoreBtnEl.addEventListener("click", () => {
+      welcomeModalEl.classList.add("hidden");
+    });
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function renderStars(count) {
+      const n = Math.max(1, Math.min(5, Number(count) || 0));
+      return "★".repeat(n) + "☆".repeat(5 - n);
+    }
+
+    function formatDate(rawDate) {
+      if (!rawDate) return "";
+      const d = new Date(rawDate);
+      return isNaN(d.getTime()) ? String(rawDate) : d.toLocaleDateString("ar-DZ");
+    }
+
+    function renderApps() {
+      if (!APPS.length) {
+        appsGridEl.innerHTML = `
+          <div class="rgb-border empty-store">
+            <h3>المتجر فارغ حالياً</h3>
+            <p>عندما تصنع تطبيقاً أو لعبة، أضف بياناته داخل مصفوفة APPS وارفع ملف APK هنا.</p>
+          </div>
+        `;
+        return;
+      }
+
+      appsGridEl.innerHTML = APPS.map((app) => {
+        const isActive = app.id === currentAppId;
+        return `
+          <article class="rgb-border app-card ${isActive ? "active" : ""}">
+            <div>
+              <h3 class="app-title">${escapeHtml(app.name)}</h3>
+              <p class="app-desc">${escapeHtml(app.desc)}</p>
+            </div>
+            <div class="app-actions">
+              <a class="rgb-btn" href="${escapeHtml(app.apkUrl)}" download>تحميل APK</a>
+              <button type="button" class="secondary-btn" onclick="selectAppForReviews(${app.id})">التقييمات</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderReviewsForCurrentApp() {
+      const appObj = APPS.find((a) => a.id === currentAppId);
+      widgetEl.dataset.appId = String(currentAppId);
+      selectedAppTitleEl.textContent = appObj
+        ? `آراء وتقييمات: ${appObj.name}`
+        : "آراء وتقييمات المستخدمين";
+
+      const rawList = cachedAllReviews[String(currentAppId)] || cachedAllReviews[currentAppId] || [];
+      const items = Array.isArray(rawList) ? rawList.slice().reverse() : [];
+
+      if (!items.length) {
+        avgRatingEl.textContent = "★ 0.0 (0)";
+        reviewsListEl.innerHTML = "<p>لا توجد تقييمات بعد.</p>";
+        return;
+      }
+
+      const sum = items.reduce((acc, item) => acc + (Number(item.stars) || 0), 0);
+      const avg = (sum / items.length).toFixed(1);
+      avgRatingEl.textContent = `★ ${avg} (${items.length})`;
+
+      reviewsListEl.innerHTML = items.map((item) => `
+        <div class="review-item">
+          <div class="review-top">
+            <span class="stars">${renderStars(item.stars)}</span>
+            <span>${escapeHtml(formatDate(item.date))}</span>
+          </div>
+          <p class="comment-text">${escapeHtml(item.comment)}</p>
+        </div>
+      `).join("");
+    }
+
+    window.selectAppForReviews = function(appId) {
+      currentAppId = Number(appId);
+      renderApps();
+      renderReviewsForCurrentApp();
+      widgetEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    async function loadReviews() {
+      try {
+        const res = await fetch(REVIEWS_API_URL, { method: "GET" });
+        if (!res.ok) throw new Error("HTTP error");
+        cachedAllReviews = await res.json();
+        renderReviewsForCurrentApp();
+      } catch (e) {
+        reviewsListEl.innerHTML = "<p>تعذر تحميل التقييمات حالياً.</p>";
+      }
+    }
+
+    reviewFormEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const stars = Number(starsInputEl.value);
+      const comment = commentInputEl.value.trim();
+      if (!comment) return;
+
+      submitBtnEl.disabled = true;
+      statusMsgEl.textContent = "جاري إرسال التقييم...";
+
+      try {
+        await fetch(REVIEWS_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            appId: currentAppId,
+            stars: stars,
+            comment: comment
+          })
+        });
+
+        commentInputEl.value = "";
+        statusMsgEl.textContent = "تم إرسال تقييمك بنجاح.";
+        setTimeout(loadReviews, 1200);
+      } catch (e) {
+        statusMsgEl.textContent = "حدث خطأ أثناء الإرسال، حاول مرة أخرى.";
+      } finally {
+        submitBtnEl.disabled = false;
+      }
+    });
+
+    renderApps();
+    loadReviews();
+  </script>
+</body>
+</html>
