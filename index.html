@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dz-Indie-Apps | 2027 Ultra RGB</title>
+
+  <!-- SEO & Favicon -->
+  <meta name="description" content="متجر Dz-Indie-Apps لتحميل تطبيقات وألعاب الأندرويد المستقلة من تطوير Djilali بالدينار الجزائري." />
+  <meta name="keywords" content="Dz-Indie-Apps, Djilali, متجر تطبيقات الجزائر, ألعاب أندرويد, APK" />
+  <meta name="author" content="Djilali" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://djilalizitone-png.github.io/Dz-Indie-Apps/" />
+  <link rel="icon" type="image/png" href="https://djilalizitone-png.github.io/Dz-Indie-Apps/images.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="ar_DZ" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dz-Indie-Apps" />
+  <meta property="og:title" content="Dz-Indie-Apps | 2027 Ultra RGB" />
+  <meta property="og:description" content="تحميل مباشر للتطبيقات والألعاب من تطوير Djilali." />
+  <meta property="og:url" content="https://djilalizitone-png.github.io/Dz-Indie-Apps/" />
+  <meta property="og:image" content="https://djilalizitone-png.github.io/Dz-Indie-Apps/images.png" />
+
+  <!-- Schema: SoftwareApplication (بدون VideoObject) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Dz-Indie-Apps",
+    "operatingSystem": "Android",
+    "applicationCategory": "GameApplication",
+    "url": "https://djilalizitone-png.github.io/Dz-Indie-Apps/",
+    "author": {
+      "@type": "Person",
+      "name": "Djilali"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "DZD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #060913;
+      --surface: #0d1426;
+      --surface-2: #141f3a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
+      --rgb: linear-gradient(90deg, #ff2e93, #7b2cbf, #00d4ff, #00f5a0, #ff2e93);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #111b36, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .rgb-card {
+      position: relative;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .rgb-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1.5px;
+      border-radius: 20px;
+      background: var(--rgb);
+      background-size: 300% 300%;
+      animation: rgbMove 7s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes rgbMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 4px 0 0;
+    }
+
+    .badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff2e93, #7b2cbf);
+      color: #fff;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input, select, textarea, button {
+      font-family: inherit;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 11px 14px;
+      font-size: 0.95rem;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+      border: none;
+      color: #fff;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .download-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 12px;
+      font-weight: 700;
+      color: #060913;
+      background: linear-gradient(90deg, #00f5a0, #00d4ff);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .reviews-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .review-item {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="rgb-card">
+      <div class="hero-top">
+        <div class="brand">
+          <img src="images.png" alt="Dz-Indie-Apps" onerror="this.style.display='none'" />
+          <div>
+            <h1>Dz-Indie-Apps</h1>
+            <p class="muted">تحميل مباشر للألعاب والتطبيقات • تم تطوير هذه التطبيقات من طرف Djilali</p>
+          </div>
+        </div>
+        <span class="badge">APK • 2027 Ultra RGB</span>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="ابحث عن تطبيق أو لعبة..." />
+      <button id="openAddModalBtn" class="btn-primary" type="button">+ إضافة تطبيق</button>
+      <button id="welcomeBtn" type="button">رسالة الترحيب</button>
+    </section>
+
+    <main id="appsGrid" class="apps-grid"></main>
+
+    <section class="rgb-card" style="margin-top: 18px;">
+      <h2 style="margin: 0 0 8px; font-size: 1.1rem;">آراء وتقييمات الزوار</h2>
+      <form id="reviewForm" style="display: grid; gap: 8px;">
+        <input id="reviewerName" type="text" placeholder="اسمك" required />
+        <select id="reviewerRating">
+          <option value="5">★★★★★ (5/5)</option>
+          <option value="4">★★★★☆ (4/5)</option>
+          <option value="3">★★★☆☆ (3/5)</option>
+        </select>
+        <textarea id="reviewerComment" rows="2" placeholder="اكتب رأيك في التطبيقات..." required></textarea>
+        <button class="btn-primary" type="submit">إرسال التقييم</button>
+      </form>
+      <div id="reviewsList" class="reviews-list"></div>
+    </section>
+
+    <footer>
+      تم التطوير بواسطة Djilali • الأسعار بالدينار الجزائري (DZD)
+    </footer>
+  </div>
+
+  <!-- نافذة إضافة تطبيق -->
+  <div id="addModal" class="modal-backdrop" aria-hidden="true">
+    <form id="addAppForm" class="modal">
+      <h3 style="margin: 0;">إضافة تطبيق جديد</h3>
+      <input id="appNameInput" type="text" placeholder="اسم التطبيق أو اللعبة" required />
+      <input id="appDescInput" type="text" placeholder="وصف مختصر" required />
+      <input id="appPriceInput" type="text" placeholder="السعر (مثال: مجاني أو 500 دج)" value="مجاني" required />
+      <input id="appFileInput" type="text" placeholder="رابط أو اسم ملف APK" value="myapp-v1.0.0-1.apk" required />
+      <div style="display: flex; gap: 8px; justify-content: flex-end;">
+        <button id="closeAddModalBtn" type="button">إلغاء</button>
+        <button class="btn-primary" type="submit">حفظ</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const APPS_KEY = "dz_indie_apps_list_v1";
+    const REVIEWS_KEY = "dz_indie_apps_reviews_v1";
+
+    const defaultApps = [
+      {
+        id: 1,
+        name: "تطبيق Djilali الأول (v1.0.0)",
+        desc: "إصدار تجريبي أول في تطوير وبرمجة APK من طرف Djilali.",
+        price: "مجاني",
+        file: "myapp-v1.0.0-1.apk"
+      }
+    ];
+
+    function loadApps() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(APPS_KEY));
+        return Array.isArray(saved) && saved.length ? saved : defaultApps;
+      } catch {
+        return defaultApps;
+      }
+    }
+
+    function saveApps(list) {
+      localStorage.setItem(APPS_KEY, JSON.stringify(list));
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    const appsGrid = document.getElementById("appsGrid");
+    const searchInput = document.getElementById("searchInput");
+    let apps = loadApps();
+
+    function renderApps() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = apps.filter((a) =>
+        a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q)
+      );
+
+      appsGrid.innerHTML = filtered.map((app) => `
+        <article class="app-card">
+          <div>
+            <div class="app-meta">
+              <span class="chip">APK • Djilali</span>
+              <span class="chip">${escapeHtml(app.price)}</span>
+            </div>
+            <h2 style="margin: 10px 0 6px; font-size: 1.08rem;">${escapeHtml(app.name)}</h2>
+            <p class="muted">${escapeHtml(app.desc)}</p>
+          </div>
+          <a class="download-btn" href="${escapeHtml(app.file)}" download>تحميل APK</a>
+        </article>
+      `).join("") || `<p class="muted">لا توجد نتائج مطابقة.</p>`;
+    }
+
+    searchInput.addEventListener("input", renderApps);
+
+    const addModal = document.getElementById("addModal");
+    document.getElementById("openAddModalBtn").addEventListener("click", () => addModal.classList.add("open"));
+    document.getElementById("closeAddModalBtn").addEventListener("click", () => addModal.classList.remove("open"));
+
+    document.getElementById("addAppForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      apps.unshift({
+        id: Date.now(),
+        name: document.getElementById("appNameInput").value.trim(),
+        desc: document.getElementById("appDescInput").value.trim(),
+        price: document.getElementById("appPriceInput").value.trim() || "مجاني",
+        file: document.getElementById("appFileInput").value.trim() || "myapp-v1.0.0-1.apk"
+      });
+      saveApps(apps);
+      renderApps();
+      e.target.reset();
+      addModal.classList.remove("open");
+    });
+
+    document.getElementById("welcomeBtn").addEventListener("click", () => {
+      alert("مرحباً بك في متجر Dz-Indie-Apps من تطوير Djilali!");
+    });
+
+    const reviewsList = document.getElementById("reviewsList");
+    function loadReviews() {
+      try {
+        return JSON.parse(localStorage.getItem(REVIEWS_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function renderReviews() {
+      const list = loadReviews();
+      reviewsList.innerHTML = list.map((r) => `
+        <div class="review-item">
+          <strong>${escapeHtml(r.name)}</strong> • ${"★".repeat(Number(r.rating) || 5)}
+          <div class="muted">${escapeHtml(r.comment)}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("reviewForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const list = loadReviews();
+      list.unshift({
+        name: document.getElementById("reviewerName").value.trim(),
+        rating: document.getElementById("reviewerRating").value,
+        comment: document.getElementById("reviewerComment").value.trim()
+      });
+      localStorage.setItem(REVIEWS_KEY, JSON.stringify(list));
+      renderReviews();
+      e.target.reset();
+    });
+
+    renderApps();
+    renderReviews();
+  </script>
+</body>
+</html>
